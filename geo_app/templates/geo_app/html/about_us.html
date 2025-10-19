@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about Us</title>
+    
+    {% include 'geo_app/common/common_css.html'%}
+    <style>
+        .box {
+            width: 95%;
+            display: flex;
+            height: 700px;
+            /* border: 2px solid red; */
+            margin-top: 1%;
+            margin-bottom: 2%;
+            box-shadow: 0 8px 16px rgb(0, 0, 0.8);
+            border-radius: 5px;
+            margin-left: 3%;
+            /* background-color: pink; */
+        }
+
+        .box img {
+            /* width: 100%; */
+            height: 100%;
+            width: 200%;
+            margin-left: 5%;
+            /* transform: scale(1.1); */
+
+
+
+        }
+
+        .box:hover {
+            transform: scale(1.04);
+            /*   box-shadow: 0 8px 16px rgba(220, 7, 7, 0.8); */
+            /* z-index: 5; */
+            transition-duration: 3s, 1s;
+            background-color: #a5ced3;
+
+            /* transition-delay: 1s; */
+            /* Bring the hovered card to the front */
+        }
+
+        .b {
+            margin-top: 1%;
+            margin-left: 15%;
+            font-size: 19px;
+        }
+
+        body {
+            background-color: #cae3e6;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'geo_app/common/nav_bar.html'%}
+    <div class="main-div">
+        <div class="container-fluid text-center mt-2">
+            <h1 id="msg">About Us</h1>
+        </div>
+        <div class="box">
+            <div><img src="{% static 'geo_app/images/about.png'%}" alt=""></div>
+            <div class="b">
+                Geo Vendor is a dynamic platform redefining how people interact with local businesses and services
+                through advanced geospatial technology. Our platform empowers users to explore, connect, and engage with
+                vendors based on precise geographic data, fostering stronger community ties and smarter local commerce.
+                <br>
+                🌍 <b> Our Vision</b> <br>
+                We believe location is more than just a pin on a map—it's the heartbeat of meaningful connections. Our
+                vision is to become the go-to geospatial marketplace where vendors and users come together effortlessly,
+                backed by real-time mapping and smart location features.
+                <br>
+                🔧 <b>Powered by Innovation</b> <br>
+                Built on the robust Django framework and enhanced by GeoDjango, Geo Vendor combines the best of
+                traditional web development with powerful spatial capabilities. Whether you're running a local shop,
+                offering on-demand services, or managing a fleet, our platform is built to scale with your needs.
+                <br>
+                👥 <b>Who We Serve</b> <br>
+                Vendors who want to increase visibility and reach local customers efficiently.
+                <br>
+                Consumers seeking nearby, trusted services and products.
+                <br>
+                Developers and Analysts leveraging geospatial data for insights, planning, and optimization.
+                <br>
+                🚀 <b>What Sets Us Apart </b><br>
+                Interactive maps that show vendors based on real-time location.
+                <br>
+                Custom geofencing and spatial filters for precision targeting.
+                <br>
+                Seamless onboarding for vendors and users.
+                <br>
+                Scalable architecture to support regional and global expansion.
+                <br>
+                🌱 <b>Our Journey </b><br>
+                Geo Vendor started with a simple idea: what if finding trusted, local vendors was as easy as exploring a
+                map? Since then, we’ve grown into a feature-rich ecosystem where technology, location, and community
+                intersect.
+            </div>
+        </div>
+
+        <!-- <h1>Who we are </h1> -->
+    </div>
+
+
+
+
+
+    {% include 'geo_app/common/footer.html' %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

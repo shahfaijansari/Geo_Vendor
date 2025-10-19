@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <title>Contact Us</title>
+    <script>
+        $(document).ready(function(){
+            $("#msg").fadeIn(2000)
+        }); //ready function close
+
+        
+    </script>
+
+    <script>
+
+        function checkAlpha(eventObject) {
+            let data = eventObject.target.value
+            // alert(data)
+            //const regex = /^[a-z ]*$/i; /
+            const regEx = /^[a-zA-Z ]*$/			//^means start of string and$means End * means 0 or more times
+            if (!regEx.test(data)) {
+                eventObject.target.value = data.replace(/[^a-zA-Z ]/g, '');//^means apart from these charachers
+                // alert("only alphabets are allowed ")
+                //sweet alert code start
+                Swal.fire({
+                    title: "Only alphabets allow",
+                    text: "Formate error",
+                    icon: "error"
+                });
+                //sweet alert code end
+            }
+
+        }
+
+    </script>
+    {% include 'geo_app/common/common_css.html'%}
+    <style>
+        /* html,
+        body {
+            height: 100vh;
+            width: 100%;
+        }  */
+
+        /* {
+            box-sizing: border-box;
+        }  */
+
+        .login {
+            /* border: 3px solid black; */
+            /* border-radius: 2%; */
+            /* box-shadow: 4px 10px 40px red; */
+            /* x,y radius color */
+            display: flex;
+            flex-direction: row;
+            /* background-color: red; */
+            width: 80%;
+            height: 400px;
+            margin-left: 15%;
+            margin-bottom: 3%;
+
+        }
+
+        .form-floating {
+            width: 150%;
+            margin-left: 15%;
+
+        }
+
+        .box {
+            width: 30%;
+            height: 100%;
+            text-align: center;
+            margin-top: 2%;
+            box-shadow: 0 4px 16px rgb(0, 0, 0.8);
+            border-radius: 5%;
+            /* transition-duration: 3s,1s; */
+            /* background-color: rgb(173, 219, 219); */
+
+            /* height: 500px; */
+        }
+
+        .box img {
+            margin-top: 5%;
+        }
+
+        .box:hover {
+            transition-duration: 3s;
+            transform: scale(1.04);
+
+
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- <h1>This Contact Us Pages</h1>     -->
+    {% include 'geo_app/common/nav_bar.html'%}
+    {% if messages %}
+    {% for msg in messages %}
+    <!-- <h2>{{msg}}</h2> -->
+    <div class="alert alert-danger alert-dismissible fade show w-50 mx-auto text-center mt-2" role="alert">
+        <strong>{{msg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="main-div">
+        <!-- contact Us Image start -->
+        <div class="row justify-content-center align-item-center ">
+
+            <div class=" login ">
+
+                <div class="box">
+                    <div>
+                        <img src="{%static 'geo_app/images/contactus.png' %}" alt="" style="width: 20%;height: 20%;">
+
+                        <h6>Phone Number</h6>
+                        <h6>7408848845</h6>
+                    </div>
+                    <div>
+                        <img src="{%static 'geo_app/images/emailus.png' %}" alt="" style="width: 20%;height: 20%;">
+
+                        <h6>Email Address</h6>
+                        <h6>ansarishahfaij@gmail.com</h6>
+                    </div>
+                    <div>
+                        <img src="{%static 'geo_app/images/location.png' %}" alt="" style="width: 20%;height: 20%;">
+
+                        <h6>Our Location</h6>
+                        <h6>Jankipuram Extension, Lucknow</h6>
+                    </div>
+                </div>
+                <form class="needs-validation" method="post" action="/contact_us/" novalidate>
+                    {% csrf_token %}
+                    <div>
+                        <h1 class="text-center mt-3 mx-5" id="msg" style="display: none;">Get In Touch</h1>
+
+                        <div class="form-floating mb-3 mt-2">
+                            <input type="text" class="form-control" name="user_name" placeholder="Enter Name Here"
+                                required oninput="checkAlpha(event)">
+                            <div class="invalid-feedback">
+                                Please enter your name here.
+                            </div>
+                            <label for="name"><i class="fas fa-user-circle"></i>Name</label>
+                            <div class="valid-feedback">
+                                Done👍
+                            </div>
+
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" name="user_email" placeholder="Email" required>
+                            <label for="email"><i class="fa fa-envelope"></i>Email</label>
+                            <div class="invalid-feedback">
+                                Please enter your email here.
+                            </div>
+
+                        </div>
+                        <!-- <div class="form-floating mb-3">
+                    <input type="text" class="form-control" name="Number" placeholder="Enter Phone number">
+                    <label for="Password"><i class="fas fa-phone-square"></i>Phone Number</label>
+
+                </div> -->
+                        <div class="form-floating mb-3">
+
+                            <textarea class="form-control" name="user_query" id="" required
+                                placeholder="text area"></textarea>
+                            <label for="query" class="form-label"><i
+                                    class="fas fa-question-circle"></i>Query/Question</label>
+
+
+                            <!-- <label for="query" class="form-label">Example textarea</label>
+                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea> -->
+
+                            <div class="invalid-feedback">
+                                Please enter your any query here.
+                            </div>
+                        </div>
+                        <div style="margin-left: 80%;width: 100%;"><button class="btn btn-outline-danger"
+                                style="width: 50%;">Send Now</button>
+                        </div>
+
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+        <!-- contactUs End here -->
+    </div>
+
+
+    {% include 'geo_app/common/footer.html' %}
+
+    <script src="{% static 'geo_app/js/validation.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

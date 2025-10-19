@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registation</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+
+        function checkAlpha(eventObject) {
+            let data = eventObject.target.value
+            //alert(data)
+            //const regex = /^[a-z ]*$/i; /
+            const regEx = /^[a-zA-Z ]*$/			//^means start of string and$means End * means 0 or more times
+            if (!regEx.test(data)) {
+                event.target.value = data.replace(/[^a-zA-Z ]/g, '');//^means apart from these charachers
+                // alert("only alphabets are allowed ")
+                Swal.fire({
+                    title: "Only Alphabet are allow",
+                    text: "formate error",
+                    icon: "error"
+                });
+            }
+
+        }
+        //function check digit s
+        function checkDigit(event) {
+            let data = event.target.value;
+
+
+            if (event.key === "Backspace" || event.key === "Delete" || event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                return;
+            }
+
+
+            if (data.length >= 10 && event.key !== "Backspace" && event.key !== "Delete") {
+                alert("Only 10 digits are allowed");
+                event.preventDefault();
+                return;
+            }
+
+
+            const regEx = /^[0-9]*$/;
+            if (!regEx.test(data + event.key)) {
+                alert("Only digits are allowed");
+                event.preventDefault();
+            }
+        }
+
+    </script>
+
+    <style>
+        .box {
+            /* display: flex; */
+            width: 150%;
+            /* background-color: aliceblue;
+            border: 2px solid rgb(202, 223, 241); */
+            margin-top: 3%;
+            /* box-shadow: 0 4px 16px rgb(0, 0, 0.8); */
+            border-radius: 5px;
+
+            /* border-radius: 4px; */
+            /* margin-left: 3%; */
+            /* height: 500px; */
+            /* justify-items: center;
+            flex-direction: column; */
+            /* background-color: red; */
+
+
+        }
+
+        .w-100 {
+            height: 750px;
+            /* text-align: center; */
+            /* justify-items: center; */
+            /* background-color: red; */
+            /* display: flex; */
+            /* flex-direction: row; */
+            /* align-items: center; */
+            margin-left: 3%;
+        }
+    </style>
+    {% include 'geo_app/common/common_css.html'%}
+
+</head>
+
+<body>
+    {% include 'geo_app/common/nav_bar.html' %}
+    <div class="main-div d-flex mx-5">
+        <div><img src="{% static 'geo_app/images/registerimage.jpg'%}" alt="" style="height: 80%;width: 100%;"></div>
+
+        <form method="POST" class="needs-validation" action="/user_registration/" enctype="multipart/form-data"
+            autocomplete="off" novalidate>
+            {% csrf_token %}
+            <div class="w-100">
+                <div class="box">
+                    <h1 class="text-center mt-10"><strong>User Registration Form</strong></h1>
+
+
+                    <div class="form-floating mb-3">
+
+                        <input type="text" class="form-control" name="Name" placeholder="Enter Email Here" required
+                            oninput="checkAlpha(event)">
+                        <label for="Name"><i class="fas fa-user-circle"></i> Name</label>
+                        <div class="invalid-feedback">
+                            Please enter your Name here.
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" name="Email" placeholder="Enter Email Here" required>
+                        <label for="email"><i class="fa fa-envelope"></i> Email</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" name="password" placeholder="Enter password Here"
+                            required>
+                        <label for="password"><i class="fas fa-key"></i> Password</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" name="phone" placeholder="Enter PhoneNo Here" required
+                            onkeydown="checkDigit(event)" maxlength="10">
+                        <label for="number"><i class="fas fa-phone-alt"></i> PhoneNo.</label>
+                    </div>
+                    <!-- <div class=" mb-3">
+                        <label for="Gender">Gender</label>
+                        <input type="radio" name="user_gender" id="" value="Male">Male
+                        <input type="radio" name="user_gender" id="" value="Female">Female
+                        <input type="radio" name="user_gender" id="" value="other">Other
+
+
+                    </div> -->
+                    <div class="form-floating mb-3">
+                        <label for="gender" class="form-lable"></label>
+
+
+                        <select name="user_gender" id="" class="form-select" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                        <div class="invalid-feedback">
+                            Please Select your Gender.
+                        </div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" name="address" placeholder="Enter address Here"
+                            required>
+                        <label for="address"><i class="fas fa-address-card"></i> Address</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" name="city" placeholder="Enter city Here" required>
+                        <label for="city"><i class="fa fa-envelope"></i> City</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="file" class="form-control" name="profile" required>
+                        <label for="profile"><i class="fa fa-envelope"></i> Profile Upload</label>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-warning mb-3" type="reset" style="width: 45%;">Reset</button>
+                        <button class="btn btn-outline-success mb-3" style="width: 45%;">Submit</button>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+
+
+
+
+    {% include 'geo_app/common/footer.html' %}
+    <script src="{% static 'geo_app/js/validation.js'%}"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  {% include 'geo_app/common/common_css.html'%}
+  <style>
+    .w-100 {
+      width: 600px;
+      height: 600px;
+      margin-top: 0px;
+    }
+
+    .flex-container {
+      flex-wrap: wrap;
+      display: flex;
+      margin: 3%;
+      gap: 2%;
+      background-color: beige;
+      /* border: 2px solid green; */
+    }
+
+    .feedback-card {
+
+      width: 250px;
+      height: 250px;
+      margin: 15px;
+      /* border: 3px solid red; */
+      border-radius: 10px;
+      transition: transform 0.5s;
+      box-shadow: 0 8px 16px rgb(0, 0, 0.8);
+      margin-bottom: 90px;
+      margin-top: 90px;
+      background-color: rgb(38, 142, 171);
+      color: white;
+      margin-left: 3%;
+
+    }
+
+    .feedback-card:hover {
+      transform: scale(1.1);
+      /*   box-shadow: 0 8px 16px rgba(220, 7, 7, 0.8); */
+      z-index: 10;
+      /* Bring the hovered card to the front */
+    }
+
+    .feedback-card img {
+
+      width: 40%;
+      height: 45%;
+      margin-top: -80px;
+      margin-left: 20px;
+      border-radius: 10px;
+      border: 2px solid black;
+      display: inline;
+      margin-right: 10px;
+    }
+
+    .box {
+      /* border: 2px solid black; */
+      width: 97%;
+      margin-left: 2%;
+      margin-top: 2%;
+      box-shadow: 0 8px 16px rgb(0, 0, 0.8);
+      border-radius: 5px;
+
+    }
+  </style>
+
+</head>
+
+<body style="background-color: rgb(255, 255, 255);">
+  {% include 'geo_app/common/nav_bar.html'%}
+  <!-- <h1 class="container-fluid" style="text-align: center;">Welcome on The site </h1> -->
+  <!-- crosel code start -->
+  <div class="main-div">
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="{% static 'geo_app/images/map1.jpeg'%}" class="d-block w-100" alt="...">
+
+          <!-- <img src="..." class="d-block w-100" alt="..."> -->
+
+        </div>
+        <div class="carousel-item">
+          <!-- <img src="..." class="d-block w-100" alt="..."> -->
+          <img src="{% static 'geo_app/images/homeimage.jpg'%}" class="d-block w-100" alt="...">
+
+        </div>
+        <div class="carousel-item">
+          <!-- <img src="..." class="d-block w-100" alt="..."> -->
+          <img src="{% static 'geo_app/images/map.avif'%}" class="d-block w-100" alt="...">
+
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+        data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+        data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+  <!-- crosel code end here -->
+  <!-- features start here -->
+  <!-- <div class="box">
+    <div class="container-fluid mt-3">
+      <h1 class="text-center">Features</h1>
+      <h4 class="text-center">Simple and empowering features of Geo-vendor marketplace</h4>
+    </div>
+    <div class="d-flex flex-column" style="width: 80%; margin-left: 5%;"> -->
+  <!-- <div class="d-flex "> -->
+  <!-- <div style="margin-left: 10%;"><img src="{%static 'geo_app/images/features.png' %}" alt=""></div>
+        <div style="margin-left: 15%;margin-top: 3%;">
+          <h3 style="margin-bottom: 3%;">Seller Self-Registration</h3>
+          <p>Quick and easy vendor registration allows vendors to register with complete details. Unique vendor account
+            is
+            created for each vendor by filling details in a simple registration form. Complete details of vendor
+            company,
+            address, login, bank details etc. captured in one go.</p>
+        </div>
+
+      </div>
+      <div class="d-flex ">
+        <div style="margin-left: 10%;margin-top: 3%;">
+          <h3 style="margin-bottom: 3%;">Approval Flow</h3>
+          <p>Admin has full control to approve or reject the products uploaded by the vendors. Products uploaded by
+            vendors can be displayed on marketplace only after approval from the admin thus applying a check on any
+            unwanted product uploads.</p>
+        </div>
+        <div style="margin-left: 10%;"><img src="{%static 'geo_app/images/features2.png' %}" alt=""></div>
+
+
+      </div>
+    </div> -->
+  <!-- </div> -->
+  <!-- features end here -->
+  <!-- feedback flex start -->
+  <div class="container-fluid mt-3">
+    <h1 class="text-center">⭐User Reviews</h1>
+  </div>
+  <div class="flex-container mt-0">
+    {% if feedback_key %}
+
+    {% for fobj in feedback_key %}
+    <div class="feedback-card">
+      <img src="{{fobj.pic}}" alt="">
+      <span>{{fobj.rating}}</span>
+
+      <p style="padding: 10px;text-align: center;font-size: xx-large;">{{fobj.remarks}}</p>
+      <p style="padding: 10px;text-align: center;font-size: xx-large;">{{fobj.name}}</p>
+
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+  </div>
+  <!-- feedback flex end -->
+
+  </div>
+
+
+  {% include 'geo_app/common/footer.html' %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeedBack</title>
+    <style>
+        html,
+        body {
+            height: 100vh;
+        }
+
+        /* 
+        * {
+            box-sizing: border-box;
+        } */
+        .login {
+            /* border: 3px solid black; */
+            /* border-radius: 3%; */
+            box-shadow: 4px 10px 40px rgb(52, 156, 85);
+            
+        }
+    </style>
+    {% include 'geo_app/common/common_css.html'%} 
+
+</head>
+
+<body>
+    {% include 'geo_app/user/user_header.html' %}
+
+    
+    <div class="main-div">
+        
+    <!-- <h1 style="text-align: center;width: 80%;margin-top:auto;"><marquee behavior="" direction=""><u>Provide your FeedBack</u></marquee>
+    </h1> -->
+    {% if messages %}
+
+    {% for msg in messages %}
+
+    <div class="alert alert-danger alert-dismissible fade show w-50 mx-auto text-center" style="margin-top: 60px;" role="alert">
+        <strong>{{msg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+    {% endfor %}
+
+    {% endif %}
+    <div class="row justify-content-center align-items-center" style="margin-top: 70px;" >
+
+        <div class="col-md-6 login">
+            <form method="POST" action="/feedback/">
+            {% csrf_token %}
+
+                <h1 class="text-center"><i class="fas fa-comments"></i>FeedBack</h1>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" name="Name" required placeholder="Enter Email Here"value="{{user_key.name}}"readonly>
+                    <label for="Name"><i class="fas fa-user-circle"></i>Name</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" name="Email" required placeholder="Enter Email Here" value="{{user_key.email}}"readonly >
+                    <label for="email"><i class="fa fa-envelope"></i>Email address</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" name="remark" placeholder="Enter Email Here">
+                    <label for="remark"><i class="fas fa-comment"></i>Remark</label>
+                </div>
+                <div class="form-floating">
+
+                    <select name="Rating" id="" class="form-control">
+                        <option value="Select">Select Rating</option>
+                        <option value="⭐">⭐</option>
+                        <option value="⭐⭐">⭐⭐</option>
+                        <option value="⭐⭐⭐">⭐⭐⭐</option>
+                        <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+                        <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+
+                    </select>
+                    <label for="rating" class="form-lable"></label>
+
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-warning mb-3" type="reset">Reset</button>
+
+                    <button class="btn btn-danger mb-3">Submit</button>
+
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+    {% include 'geo_app/common/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
